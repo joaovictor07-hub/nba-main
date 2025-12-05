@@ -1,0 +1,919 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8f9fa;
+    position: relative;
+}
+
+
+.video-bg{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #000000 0%, #c8102e 100%);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(200, 16, 46, 0.8)), url('../img/nba_banner.jpg') center/cover;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: fadeInUp 1s;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s 0.2s backwards;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s 0.4s backwards;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: #c8102e;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #a00d24;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200,16,46,0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #000000;
+}
+
+.btn-secondary:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.page-content {
+    padding-top: 2rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #000000 0%, #c8102e 100%);
+    color: white;
+    border-radius: 10px;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.intro-section, .brasil-intro {
+    background: rgb(255, 255, 255);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+}
+
+.intro-section h2, .brasil-intro h2 {
+    color: #000000;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.intro-section p, .brasil-intro p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #0a0808;
+}
+
+.highlights-section, .jordan-gallery {
+    margin-bottom: 3rem;
+}
+
+.highlights-section h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.jordan-gallery h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.highlights-swiper, .jordan-swiper {
+    padding: 2rem 3rem;
+}
+
+.highlight-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px);
+}
+
+.highlight-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.highlight-card h3 {
+    padding: 1rem;
+    color: #000000;
+    font-size: 1.3rem;
+}
+
+.highlight-card p {
+    padding: 0 1rem 1rem;
+    color: #0a0101;
+}
+
+.swiper-slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.swiper-slide p {
+    text-align: center;
+    padding: 1rem;
+    background: white;
+    color: #000000;
+    font-weight: bold;
+    margin-top: -10px;
+    border-radius: 0 0 10px 10px;
+}
+
+.swiper-button-next, .swiper-button-prev {
+    color: #c8102e;
+}
+
+.swiper-pagination-bullet-active {
+    background: #c8102e;
+}
+
+.quick-links h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.resources-section h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.quick-links, .resources-section {
+    margin-top: 3rem;
+}
+
+.cards-grid, .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.info-card, .resource-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    border-left: 4px solid #c8102e;
+}
+
+.info-card:hover, .resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.info-card h3, .resource-card h3 {
+    color: #000000;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.info-card p, .resource-card p {
+    color: #000000;
+}
+
+.draft-section {
+    margin-top: 2rem;
+}
+
+.draft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.draft-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.draft-card:hover {
+    transform: translateY(-10px);
+}
+
+.draft-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.draft-info {
+    padding: 1.5rem;
+}
+
+.draft-year {
+    display: inline-block;
+    background: #c8102e;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.draft-info h3 {
+    color: #000000;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.draft-team {
+    color: #c8102e;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.draft-desc {
+    color: #666;
+    line-height: 1.6;
+}
+
+.jordan-header {
+   background: linear-gradient(135deg, #000000 0%, #c8102e 100%), url('../img/jordan_bg.jpg') center/cover;
+}
+
+.jordan-intro {
+    margin-bottom: 3rem;
+}
+
+.jordan-bio {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.jordan-photo {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.jordan-text h2 {
+    color: #090606;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.jordan-text p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #0d0a0a;
+}
+
+.championships-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+}
+
+.championships-section h2 {
+    color: #000000;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #000000, #c8102e);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.timeline-year {
+    flex: 0 0 50%;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #c8102e;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-content {
+    flex: 0 0 50%;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #c8102e;
+}
+
+.timeline-content h3 {
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+    color: #666;
+}
+
+.jordan-stats {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+}
+
+.jordan-stats h2 {
+    color: #000000;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.nba-brazil-impact {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 3rem;
+}
+
+.nba-brazil-impact h2 {
+    color: #0c0909;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.nba-brazil-impact p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #070606;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #000000, #c8102e);
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.stats-section {
+    margin-top: 2rem;
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.accordion-item {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #000000, #c8102e);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.accordion-header:hover {
+    opacity: 0.9;
+}
+
+.accordion-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.accordion-icon {
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 1000px;
+}
+
+.stats-table {
+    padding: 1rem;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 100px;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.stats-row:last-child {
+    border-bottom: none;
+}
+
+.stats-header {
+    background: #f8f9fa;
+    font-weight: bold;
+    color: #000000;
+    border-bottom: 2px solid #000000;
+}
+
+.stats-row span:last-child {
+    text-align: right;
+    font-weight: bold;
+    color: #c8102e;
+}
+
+.videos-section {
+    margin-bottom: 3rem;
+}
+
+.videos-section h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.video-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.video-card h3 {
+    padding: 1rem 1rem 0.5rem;
+    color: #000000;
+    font-size: 1.2rem;
+}
+
+.video-card p {
+    padding: 0 1rem 1rem;
+    color: #666;
+}
+
+.teams-section {
+    margin-top: 2rem;
+}
+
+.teams-section h2 {
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.teams-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.team-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 2rem;
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.team-card img{
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+.team-header h3 {
+    color: #000000;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.team-conference {
+    background: #c8102e;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.team-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.team-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.team-stat .stat-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.team-stat .stat-value {
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.team-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.team-legends {
+    padding-top: 1rem;
+    border-top: 2px solid #f8f9fa;
+    color: #666;
+}
+
+.team-legends strong {
+    color: #000000;
+}
+
+.footer {
+    background: linear-gradient(135deg, #000000 0%, #c8102e 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 2rem;
+}
+
+.footer-content p {
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        flex-direction: column;
+        background: linear-gradient(135deg, #000000 0%, #c8102e 100%);
+        padding: 2rem;
+        gap: 1rem;
+        transition: left 0.3s;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-toggle {
+        display: flex;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .jordan-bio {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .jordan-photo {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        flex-direction: column !important;
+    }
+    
+    .timeline-year, .timeline-content {
+        flex: 0 0 100%;
+        text-align: left;
+    }
+    
+    .timeline-content {
+        margin-left: 40px;
+    }
+    
+    .stats-row {
+        grid-template-columns: 60px 1fr 1fr 80px;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+}
+
+
+
+
