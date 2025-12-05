@@ -404,7 +404,7 @@ body::after {
 }
 
 .jordan-header {
-   background: linear-gradient(135deg, #000000 0%, #c8102e 100%), url('../img/jordan_bg.jpg') center/cover;
+   background: linear-gradient(135deg, #000000 0%, #c8102e 100%), url('../img/jordan_bg') center/cover;
 }
 
 .jordan-intro {
